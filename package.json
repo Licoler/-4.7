@@ -1,0 +1,17 @@
+{
+  "name": "offline-first-task-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline-first task tracker with IndexedDB and an outbox sync queue",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

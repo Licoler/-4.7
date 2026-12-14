@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f6f8">
+    <title>Трекер задач — Offline-first</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Практическая работа №4.7</p>
+          <h1>Трекер задач</h1>
+        </div>
+        <span id="network-status" class="network-status" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="network-label">Проверяем сеть…</span>
+        </span>
+      </header>
+
+      <section class="sync-panel" aria-label="Состояние синхронизации">
+        <div>
+          <p id="queue-count" class="queue-count" aria-live="polite">В очереди на отправку: 0</p>
+          <p class="sync-hint">Задачи сохраняются на этом устройстве и синхронизируются при подключении.</p>
+        </div>
+        <button id="sync-button" class="button button-secondary" type="button">Синхронизировать сейчас</button>
+      </section>
+
+      <section class="card create-card" aria-labelledby="create-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Новая запись</p>
+            <h2 id="create-heading">Добавить задачу</h2>
+          </div>
+        </div>
+        <form id="task-form" class="task-form">
+          <label class="field field-title">
+            <span>Название задачи</span>
+            <input id="task-title" name="title" type="text" maxlength="160" placeholder="Например, подготовить отчёт" required autocomplete="off">
+          </label>
+          <label class="field field-priority">
+            <span>Приоритет</span>
+            <select id="task-priority" name="priority">
+              <option value="low">Низкий</option>
+              <option value="medium" selected>Обычный</option>
+              <option value="high">Высокий</option>
+            </select>
+          </label>
+          <button class="button button-primary" type="submit">Добавить задачу</button>
+        </form>
+      </section>
+
+      <section class="task-section" aria-labelledby="tasks-heading">
+        <div class="section-heading task-list-heading">
+          <div>
+            <p class="eyebrow">Ваш список</p>
+            <h2 id="tasks-heading">Задачи</h2>
+          </div>
+          <span id="task-total" class="task-total">0 задач</span>
+        </div>
+        <ul id="task-list" class="task-list" aria-live="polite"></ul>
+        <p id="empty-state" class="empty-state">Пока задач нет. Добавьте первую выше.</p>
+      </section>
+
+      <section class="card log-card" aria-labelledby="log-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Последние события</p>
+            <h2 id="log-heading">Лог синхронизации</h2>
+          </div>
+        </div>
+        <ol id="sync-log" class="sync-log" aria-live="polite">
+          <li class="log-empty">События синхронизации появятся здесь.</li>
+        </ol>
+      </section>
+      <footer class="app-footer">Данные хранятся локально в IndexedDB.</footer>
+    </main>
+    <script src="/db.js" defer></script>
+    <script src="/sync.js" defer></script>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
